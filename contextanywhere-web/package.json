@@ -3,10 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/build-library.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-library.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "db:init": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/init-db.mjs",
+    "library": "node scripts/build-library.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

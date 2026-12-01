@@ -21,8 +21,9 @@
 Writes from agents, MCP, OAuth, payments and plans, CLI, sharing with other users, versions and proposals.
 
 ## Stack
-- Next.js (latest, App Router), JavaScript, Tailwind. Deployed on Vercel.
-- Neon Postgres plus Drizzle ORM.
+- Next.js 16 (App Router), JavaScript, Bootstrap 5 (UI borrowed from Instagraphic), Vercel Analytics. Deployed on Vercel.
+- Neon Postgres via @neondatabase/serverless tagged SQL; schema in scripts/init-db.mjs (npm run db:init).
+- Sessions: signed JWT cookie (jose).
 - Sign-in with an emailed 6-digit code (custom): codes stored hashed, expire in 10 minutes, attempt-limited; sessions stored in the database.
 - Email via Gmail SMTP with nodemailer. Env vars: SMTP_USER, SMTP_PASS (Google App Password).
 - Markdown rendering: react-markdown plus rehype-sanitize (no raw HTML).
@@ -30,10 +31,11 @@ Writes from agents, MCP, OAuth, payments and plans, CLI, sharing with other user
 
 ## Data model
 - `users`: id, email, handle, display_name, global_body, is_admin, timestamps
-- `login_tokens`, `sessions`
-- `personas`: id, user_id, name, slug, body, sort, timestamps
-- `contexts`: id, persona_id, name, slug, description, body, url_token_hash, token_created_at, revoked_at, last_fetched_at, timestamps
-- `library_items`: id, source (platform | user), author_id, title, description, category, tags, body, status (pending | approved | rejected), source_context_id, reviewed_by, reviewed_at, reject_reason, add_count, timestamps
+- `login_codes`, `library_stats` (add counts), `rate_limits`
+- `personas`: id, user_id, name, body, timestamps
+- `contexts`: id, persona_id, name, slug, description, body, token (stored plain so the owner can copy it again; rotate to revoke), token_created_at, fetch_count, last_fetched_at, source_key, timestamps
+- Platform library: 100 markdown files in content/library, compiled to src/data/library.json at dev/build
+- `library_items` (user gallery only): id, author_id, title, description, category, body, status (pending | approved | rejected | removed), source_context_id, reviewed_by, reviewed_at, reject_reason, add_count, timestamps
 
 ## Pages and routes
 | Route | Purpose |
@@ -45,14 +47,14 @@ Writes from agents, MCP, OAuth, payments and plans, CLI, sharing with other user
 | `/app` | Profile (global context) and personas list |
 | `/app/{persona}` | Persona context and its named contexts |
 | `/app/{persona}/{context}` | Editor with preview, combined preview, copy URL, rotate, Submit to library |
-| `/admin` | Moderation queue, platform item editor |
+| `/admin` | Moderation queue (admins via ADMIN_EMAILS env) |
+| `/l/{slug}.md`, `/g/{id}.md` | Public raw markdown for library items |
 | `/c/{token}.md` | Combined markdown, served as `text/markdown`, `no-store`, `noindex`, `no-referrer` |
 
 ## Rules
-- **Size:** 32k cap on the combined served text; size meter in the editor.
+- **Size:** per-layer caps (global 8k, persona 8k, named 16k) keep the combined text under 32k; size meter in the editor.
 - **Secret scan:** API key prefixes, private keys, JWTs, card numbers. Warns on save, blocks on submit.
 - **Rate limit:** on `/c/*`, per IP.
-- **Tokens:** stored hashed; logs never include them.
 - **Combined format:** a header line naming the persona and context, then sections Global / Persona / Context.
 
 ## Build order
@@ -62,5 +64,5 @@ Writes from agents, MCP, OAuth, payments and plans, CLI, sharing with other user
 4. Submission, moderation queue, admin platform editor, seed platform contexts.
 5. Tests, Vercel deploy.
 
-## Open items
-- Source for the platform library content (seed set size and who writes it).
+## Status
+Built: all routes above, 100 platform contexts, unit tests (npm test). Platform items are edited as files, not in admin.
