@@ -1,0 +1,7 @@
+.ca-tile {
+  transition: box-shadow 0.15s ease-in-out;
+  overflow: hidden;
+}
+.ca-tile:hover {
+  box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.15);
+}
