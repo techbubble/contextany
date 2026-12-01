@@ -13,6 +13,9 @@ export default function AuthForm({ next }) {
         <p className="text-secondary small">
           No passwords. Enter your email and we send a 6-digit code. New accounts are created automatically.
         </p>
+        <p className="text-secondary small">
+          By signing in you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.
+        </p>
         {state.error && <div className="alert alert-danger">{state.error}</div>}
         {state.notice && !state.error && <div className="alert alert-info">{state.notice}</div>}
         {state.step === "email" ? (

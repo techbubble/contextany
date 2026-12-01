@@ -319,3 +319,6 @@ h1, .h1, h2, .h2, h3, .h3 { color: var(--ca-navy); font-weight: 800; }
   .ca-use-wide .ca-steps { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 1rem; }
   .ca-use-wide .ca-steps > li { padding-bottom: 0; }
 }
+
+.ca-legal h2 { font-size: 1.15rem; margin-top: 2rem; }
+.ca-legal li { margin-bottom: 0.35rem; }

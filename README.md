@@ -1,6 +1,6 @@
-# contextanywhere-web
+# contextany-web
 
-Next.js 16 app for ContextAnywhere. See ../PLAN.md.
+Next.js 16 app for ContextAny (contextany.com). See docs/PLAN.md.
 
 ## Setup
 1. `.env` with Neon `DATABASE_URL`; `.env.local` with `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `AUTH_SECRET`, `ADMIN_EMAILS` (comma-separated).
@@ -13,4 +13,4 @@ Without `SMTP_HOST`, sign-in codes are logged to the server console.
 Markdown files in `content/library/<category>/<slug>.md` with `title`, `description`, `category`, `tags` frontmatter. `npm run library` validates and compiles them; dev and build run it automatically.
 
 ## Vercel
-Root Directory: `contextanywhere-web`. Set the same env vars in the project, and set `NEXT_PUBLIC_BASE_URL` to the production URL.
+Root Directory: leave empty (the app is the repo root). Set the same env vars in the project, and set `NEXT_PUBLIC_BASE_URL` to the production URL.

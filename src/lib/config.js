@@ -1,9 +1,11 @@
 // Single source for product name, domain and limits.
 export const SITE = {
-  name: "ContextAnywhere",
-  domain: "contextanywhere.com",
-  url: process.env.NEXT_PUBLIC_BASE_URL || "https://contextanywhere.com",
+  name: "ContextAny",
+  domain: "contextany.com",
+  url: process.env.NEXT_PUBLIC_BASE_URL || "https://contextany.com",
   tagline: "One memory, every agent.",
+  contactEmail: "support@contextany.com",
+  legalUpdated: "November 30, 2026",
 };
 
 export const LIMITS = {

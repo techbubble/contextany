@@ -3,6 +3,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/lib/config";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { Montserrat, Inter, Shantell_Sans } from "next/font/google";
 
 const brandFont = Montserrat({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--ca-font-brand" });
@@ -41,6 +42,7 @@ export default function RootLayout({ children }) {
       <body>
         <Navbar />
         <main className="container py-4">{children}</main>
+        <Footer />
         <Analytics />
       </body>
     </html>

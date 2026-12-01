@@ -1,4 +1,4 @@
-# ContextAnywhere — build plan (v3, replaces spec v2 scope)
+# ContextAny (contextany.com) — build plan (v3, replaces spec v2 scope)
 
 ## Product
 - **Public home page:** a library of contexts.

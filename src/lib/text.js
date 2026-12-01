@@ -4,7 +4,7 @@ import { LIMITS } from "./config";
 const RESERVED_HANDLES = new Set([
   "admin", "api", "app", "c", "g", "l", "u", "library", "gallery", "login",
   "logout", "signin", "signup", "settings", "help", "about", "privacy", "terms",
-  "support", "contextanywhere", "root", "system", "official", "staff", "mod",
+  "support", "contextany", "contextanywhere", "root", "system", "official", "staff", "mod",
   "moderator", "platform", "www", "mail", "static", "public",
 ]);
 
