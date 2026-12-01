@@ -4,7 +4,7 @@ export const SITE = {
   domain: "contextany.com",
   url: process.env.NEXT_PUBLIC_BASE_URL || "https://contextany.com",
   tagline: "One memory, every agent.",
-  contactEmail: "support@contextany.com",
+  contactEmail: "info@contextany.com",
   legalUpdated: "November 30, 2026",
 };
 
