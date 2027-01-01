@@ -14,3 +14,6 @@ Markdown files in `content/library/<category>/<slug>.md` with `title`, `descript
 
 ## Vercel
 Root Directory: leave empty (the app is the repo root). Set the same env vars in the project, and set `NEXT_PUBLIC_BASE_URL` to the production URL.
+
+## License
+MIT. Copyright (c) 2027 Nik Kalyani. See [LICENSE](LICENSE).
