@@ -2,6 +2,8 @@
 
 Next.js 16 app for ContextAny (contextany.com). See docs/PLAN.md.
 
+ContextAny is the companion app to [Context](https://kalyani.com/terrAIn/1), issue 1 of [terrAIn](https://kalyani.com/terrAIn), a weekly essay on one AI topic by Nik Kalyani.
+
 ## Setup
 1. `.env` with Neon `DATABASE_URL`; `.env.local` with `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `AUTH_SECRET`, `ADMIN_EMAILS` (comma-separated).
 2. `npm install && npm run db:init`
